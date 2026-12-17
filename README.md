@@ -19,15 +19,15 @@ The release APK uses the Android debug signing key for local installs. Use your 
 
 ## Check the budgets
 
-Use an ARM64 phone and the release APK. In Android Settings, open YTM Flutter's storage page after a clean install and record the **App size**. Check **Total** again after playback to see how much app data and cache add. The compressed APK size and the installed app size are separate measurements.
+Install the [ARM64 test APK](https://github.com/amabee/ytm-flutter/releases/tag/v0.1.0) on an Android phone. In Android Settings, open YTM Flutter's storage page after a fresh install and record **App size**. Check **Total** again after playback to include app data and cache. The storage target is under **50 MB**.
 
-While playing, sample the app's **TOTAL PSS** from ADB:
+Connect the phone with USB debugging enabled, start a track, and run the PowerShell sampler from the repo root. It reports the peak **total PSS** and fails if a sample reaches 150 MB.
 
 ```powershell
-adb shell dumpsys meminfo dev.ytmflutter.ytm_flutter
+./scripts/Measure-AndroidPlayback.ps1 -Samples 30 -IntervalSeconds 2
 ```
 
-Check with the player visible, after scrolling through results, during several queue transitions, and while playing with the screen locked. The targets are under **50,000,000 installed bytes** and under **150,000,000 bytes of total PSS** during playback.
+Run it with the player visible while scrolling through results and changing tracks, then repeat with the screen locked. Use `-Serial <device-serial>` when more than one ADB device is connected.
 
 The initial x86-64 emulator smoke test reported 22.50 MB of app storage (22.84 MB total) and about 84 MB of total PSS while playing. Search, automatic advancement between two queued songs, and screen-off play and pause passed. The ARM64 APK is 19.3 MB. Installed size and playback memory on physical ARM64 phones still need measurement.
 
