@@ -33,7 +33,7 @@ if ($LASTEXITCODE -ne 0 -or $state -ne 'device') {
 }
 
 $peakBytes = 0L
-Write-Host 'Sampling YTM Flutter. Keep audio playing during this run.'
+Write-Host 'Sampling Melodyx. Keep audio playing during this run.'
 
 for ($sample = 1; $sample -le $Samples; $sample++) {
     $memory = & $Adb @deviceArgs shell dumpsys meminfo $package
@@ -43,7 +43,7 @@ for ($sample = 1; $sample -le $Samples; $sample++) {
 
     $pss = [regex]::Match(($memory -join "`n"), '(?m)^\s*TOTAL PSS:\s+(\d+)')
     if (!$pss.Success) {
-        throw "YTM Flutter's total PSS was unavailable during sample $sample. Check that the app is running."
+        throw "Melodyx's total PSS was unavailable during sample $sample. Check that the app is running."
     }
 
     $bytes = [long]$pss.Groups[1].Value * 1024
