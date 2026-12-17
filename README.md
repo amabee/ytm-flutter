@@ -30,3 +30,7 @@ adb shell dumpsys meminfo dev.ytmflutter.ytm_flutter
 Check with the player visible, after scrolling through results, during several queue transitions, and while playing with the screen locked. The targets are under **50,000,000 installed bytes** and under **150,000,000 bytes of total PSS** during playback.
 
 The initial x86-64 emulator smoke test reported 22.50 MB of app storage (22.84 MB total) and about 84 MB of total PSS while playing. Search, automatic advancement between two queued songs, and screen-off play and pause passed. The ARM64 APK is 19.3 MB. Installed size and playback memory on physical ARM64 phones still need measurement.
+
+## License
+
+YTM Flutter is licensed under [GPL-3.0-only](LICENSE).
